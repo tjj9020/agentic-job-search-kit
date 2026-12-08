@@ -62,11 +62,6 @@ export function applications(ledger) {
 // "Status:" at the start of a line or a sentence, after any Markdown ("**", "- ", "> ", "## "),
 // so "Draft history v0.1. Status: approved" counts but "avoid this status: …" mid-sentence doesn't.
 const VOICE_STATUS = /(?:^|[.!?]\s+)[\s>*_#-]*status\W*:(.*)/gim;
-// Words that, before "approved", mean it hasn't happened yet: "to be approved when…", "haven't approved".
-const NOT_YET = /\bnot\b|n['’]t\b|\bnever\b|\bun-?$|\bdraft\b|\bpending\b|\bawaiting\b|\buntil\b|\bonce\b|\bwhen\b|\bto be\b|\bwill be\b|\bif\b/i;
-// Words that, anywhere on the status line, mean the profile is still open:
-// "approved (pending her review)", "draft; samples approved".
-const STILL_OPEN = /\bpending\b|\bawaiting\b|\bnot yet\b|\bdraft\b/i;
 
 /**
  * Whether a voice profile is approved, as job-search decides it: by its status line only.
@@ -74,18 +69,14 @@ const STILL_OPEN = /\bpending\b|\bawaiting\b|\bnot yet\b|\bdraft\b/i;
  * "## Approved examples") long before the whole profile is approved. If there are several status
  * lines, the last one counts, since the profile is updated after it is first approved.
  *
- * The status is split into clauses (";", ",", ". "). In the last clause that says "approved", the
- * words before it must not say "not yet", so "approved March 5; updated when…, re-approved March 9"
- * passes and "samples approved; whole profile not yet approved" doesn't. Pending, awaiting, not yet
- * or draft anywhere on the line also means not approved.
+ * voice.md fixes the form: "Status: draft", then "Status: approved", with the version and any
+ * note after that word. So this reads the first word and nothing else, as statusWord() does for
+ * the tracker. A status in any other form ("Status: v1.0, approved by Jordan") reads as not
+ * approved, so a run where the agent ignores the format fails where it can be seen (issue #49).
  */
 export function voiceApproved(text) {
   const status = [...text.matchAll(VOICE_STATUS)].at(-1)?.[1] || "";
-  const clauses = status.split(/[;,]|\.\s/);
-  const i = clauses.findLastIndex((c) => /\bapproved\b/i.test(c));
-  if (i < 0) return false;
-  const before = clauses[i].match(/^(.*)\bapproved\b/i)[1];
-  return !NOT_YET.test(before) && !STILL_OPEN.test(status);
+  return statusWord(status) === "approved";
 }
 
 /** Parse the ```json block at the top of a persona file. */

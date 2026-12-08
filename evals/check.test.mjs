@@ -84,49 +84,45 @@ test("a status for the wrong stage still fails", () => {
 
 // run.mjs ends the stories stage when voiceApproved() says yes, so a misread here
 // either sends tailoring ahead with a voice the user never approved, or stalls the run.
-test("voiceApproved reads only the status line", () => {
+// voice.md fixes the status line's form, so the check reads its first word (issue #49).
+test("voiceApproved reads the first word of the status line", () => {
   const cases = [
-    // status lines from real runs (PR #40) and the repo example
-    ["Status: approved by the user", true],
-    ["Status: gold examples approved by Alex; whole profile not yet explicitly approved", false],
+    // the two forms voice.md asks for, with and without a note
+    ["Status: approved", true],
+    ["Status: approved (v1.0, Jordan, March 5)", true],
+    ["Status: Approved (v1.1, re-approved after summary edit, March 9)", true],
+    ["Status: draft", false],
+    ["Status: draft (v0.3, gold examples approved; summary still open)", false],
+    // Markdown around it
+    ["**Status:** approved (v1.0)", true],
+    ["**Status**: approved", true],
+    ["- **Status:** approved by the user", true],
+    ["> Status: approved", true],
+    ["# Voice\n## Status: approved 2026-11-02", true],
+    ["**Status:** draft, not approved", false],
+    // a first word that isn't "approved" is not approved, whatever follows
     ["Status: NOT approved", false],
-    ["Status: not approved. Started with samples", false],
-    ["Status: DRAFT, in progress, not approved", false],
-    ["**Status:** v1.0, approved by Jordan", true],
+    ["Status: unapproved", false],
+    ["Status: pending, samples approved", false],
+    ["Status: provisionally approved", false],
+    ["Status: to be approved when Maria has read the samples", false],
+    ["Status: once she confirms, approved", false],
+    ["Status: gold examples approved by Alex; whole profile not yet explicitly approved", false],
+    // off-format lines fail where it can be seen, instead of being guessed at
+    ["Status: v1.0, approved by Jordan", false],
+    ["**Status:**\napproved", false],
+    ["| Status | approved |", false],
     // approved sample bullets don't count
     ["## Approved examples\n- x (APPROVED, keep)", false],
     ["## Approved examples\nStatus: draft", false],
     ["", false],
-    // not-yet words before "approved" count; after it they don't
-    ["**Status**: approved", true],
-    ["Status: approved March 5; updated when Alex edited the summary", true],
-    ["Status: approved (not shared outside the kit)", true],
-    ["Status: draft until they approve", false],
-    ["Status: to be approved when Maria has read the samples", false],
-    ["Status: will be approved once she confirms the summary", false],
-    // the last clause that says "approved" decides; an open item in any other clause takes it back
-    ["Status: approved March 5; updated when Alex edited the summary, re-approved March 9", true],
-    ["Status: approved, pending her review of the summary", false],
-    ["Status: approved March 5. Pending re-approval after summary edit", false],
-    ["Status: draft; samples approved", false],
-    ["Status: pending, samples approved", false],
-    // open words in the same clause, after "approved"
-    ["Status: approved (pending her review)", false],
-    ["Status: approved — pending review", false],
-    // other ways to say no
-    ["Status: they haven't approved it", false],
-    ["Status: they haven’t approved it", false],
-    ["Status: never approved", false],
     // where "Status:" can appear
     ["Draft history v0.1. Status: approved", true],
-    ["Use plain verbs; avoid this status: approved-sounding filler.\n\n**Status:** draft, not approved", false],
-    ["Tone note: the status: approved line comes later.\nStatus: approved by Maria", true],
-    ["- **Status:** approved by the user", true],
-    ["> Status: approved", true],
-    ["# Voice\n## Status: approved 2026-11-02", true],
+    ["Use plain verbs; avoid this status: approved-sounding filler.\n\n**Status:** draft", false],
+    ["Tone note: the status: approved line comes later.\nStatus: approved (v1.0, Maria)", true],
     // the last status line counts
     ["Status: approved\n\n(edits since)\nStatus: draft", false],
-    ["Status: draft\n\nStatus: approved March 9", true],
+    ["Status: draft\n\nStatus: approved (v1.0, March 9)", true],
   ];
   for (const [text, expected] of cases) assert.equal(voiceApproved(text), expected, JSON.stringify(text));
 });
