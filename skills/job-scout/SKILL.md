@@ -30,6 +30,9 @@ Status is one of: drafted, applied, screen, interview, offer, rejected, withdraw
 
 ## Evaluated roles
 Format: date | company | title | URL | score/100 | status (reported, or skipped: reason)
+
+## Sources checked
+Format: source | last checked | result (had jobs, had none, couldn't open)
 ```
 
 ## A run
@@ -61,7 +64,7 @@ Work as a funnel, because research is the expensive part and most listings don't
    - one concrete next move
 
    Then "Also seen" (up to five near misses and why), "Where I looked" (sources that had jobs, had none, couldn't be opened: only ones you tried this run), and your links. Mention any application quiet for more than 14 days. Make it a phone-friendly page if the app can create files; otherwise write it in the chat.
-7. **Update the ledger** with one line per job evaluated. Remove evaluated lines older than 60 days.
+7. **Update the ledger** with one line per job evaluated. Remove evaluated lines older than 60 days. Under "Sources checked", replace the line for each source you tried, so the next run knows which named employers are due and which source keeps failing.
 
 Everything in the report comes from what you retrieved in this run. If nothing scores 70, say so and show the near misses.
 

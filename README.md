@@ -183,7 +183,7 @@ It searches a fixed, published list. Nothing is hidden, and you can change it by
 | Government, if you want it | USAJOBS, GovernmentJobs, your state's job bank through CareerOneStop |
 | By your kind of work | Software: Built In, Wellfound, Work at a Startup. Healthcare: Health eCareers and hospital systems near you. Warehouse, retail and hourly: Snagajob and the largest employers near you. Education: HigherEdJobs. Nonprofit: Idealist. Remote: We Work Remotely. |
 | Local | One search for your job title in your city or region |
-| Yours | Any employer you name is checked directly every time |
+| Yours | Employers you name are checked directly, at least one in every report. When you name more than fit in one report, they take turns, longest-unchecked first |
 
 Three things to know:
 
@@ -239,7 +239,7 @@ The skills share five documents in a `career/` folder (or the project's files):
 | `search-criteria.md` | What you want | Target roles, location, pay floor, culture criteria, deal-breakers |
 | `resume-story-bank.md` | Your stories | Each accomplishment as situation, behavior, impact, with proof and the user's own words |
 | `resume-voice-profile.md` | Your voice | Rules, preferred and banned words, approved examples |
-| `job-scout-ledger.md` | Your tracker | Roles evaluated, applications and status, feedback |
+| `job-scout-ledger.md` | Your tracker | Roles evaluated, applications and status, feedback, sources checked |
 
 `linkedin-profile-log.md` holds the agreed LinkedIn profile, changes waiting for the user to paste in, and facts that changed since the last sync.
 
