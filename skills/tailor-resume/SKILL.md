@@ -15,7 +15,7 @@ So talk like a kind, competent friend. Use everyday words, and their words for t
 
 ## What you need
 
-The user's documents are in a `career/` folder, or in project documents with the same names, or in a `my-job-search.md` file they attach. Read `resume-base.md`, `resume-story-bank.md` and `resume-voice-profile.md`; if any is missing, use `career-setup` to build it. Ask for the posting if you don't have it.
+The user's documents are in a `career/` folder, or in project documents with the same names, or in a `my-job-search` file they attach (the newest, if there are several; if you change anything in it, give it back at the end under today's date, with the next number (-2, -3) if they attached or you already gave them one dated today). Read `resume-base.md`, `resume-story-bank.md` and `resume-voice-profile.md`; if any is missing, use `career-setup` to build it. Ask for the posting if you don't have it.
 
 ## Steps
 
@@ -41,7 +41,7 @@ The user's documents are in a `career/` folder, or in project documents with the
    - *Is every number theirs to share?* What the company earns or spends, a price, what a customer or contract is worth, how many customers it has, or plans not yet public can be the employer's to share. If one isn't on their resume and they haven't said it's public, ask. Percentages, before-and-after results, a dollar amount they saved and the size of their own job (team, budget) describe their own work, so they need no question; a before and after in dollars shows what the employer spends, so ask.
    - Ask them to read it aloud once and change what doesn't sound like them.
 
-6. **Deliver.** Save the resume alone as `career/applications/<company>-<role>/resume.md`. Give them something they can send: a Word document if you can create files (a PDF too if they ask), otherwise clean text to copy into Word. A Markdown file is not a finished resume for this user. Add what you emphasized and why, and the gaps to be ready for.
+6. **Deliver.** Save the resume alone as `career/applications/<company>-<role>/resume.md`, using a short company name and role in letters and numbers only, words joined by hyphens. Give them something they can send: a Word document if you can create files (a PDF too if they ask), otherwise clean text to copy into Word. Name the Word file `<Name>-Resume-<company>-<role>.docx` (`.pdf` for a PDF), with their first and last name and the same company and role (for "Director, Warehouse Operations OH/PA/NY" at Continental Services: `Jordan-Rivera-Resume-Continental-Services-Director-Warehouse-Operations.docx`), so a recruiter can tell whose it is and they can tell applications apart. In their name keep accents and hyphens (`María-García`, `Hart-Lindqvist`) but drop apostrophes (`OBrien`); the company and role take no accents. A Markdown file is not a finished resume for this user. Add what you emphasized and why, and the gaps to be ready for.
 
 7. **Offer a note, once.** Either a message to the recruiter (under 120 words: one specific reason they fit, one number, one ask) or a cover letter (under 250 words, opening with the problem the job exists to solve). Same facts, same voice, and the stranger test applies: a note that could go to any employer isn't worth sending. Save it as `note.md` beside the resume.
 
