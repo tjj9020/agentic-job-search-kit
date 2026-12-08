@@ -9,7 +9,7 @@ import assert from "node:assert/strict";
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { applications, runChecks, statusWord, voiceApproved } from "./check.mjs";
+import { applications, criteriaProfile, runChecks, statusWord, voiceApproved } from "./check.mjs";
 
 const EXAMPLE = new URL("../examples/jordan-rivera/career", import.meta.url).pathname;
 
@@ -135,3 +135,41 @@ test("the example voice profile is approved", () => {
   const profile = readFileSync(join(EXAMPLE, "resume-voice-profile.md"), "utf8");
   assert.equal(voiceApproved(profile), true);
 });
+
+// The profile in search-criteria.md is written from the resume before any stories are told.
+// A claim the stories corrected must not stay in it (issue #42).
+function checkExampleProfile(mustNotAppear, stages) {
+  const dir = mkdtempSync(join(tmpdir(), "jsk-check-test-"));
+  try {
+    const career = join(dir, "career");
+    cpSync(EXAMPLE, career, { recursive: true });
+    const personaPath = join(dir, "persona.md");
+    writeFileSync(personaPath, ["# Test persona", "", "```json", JSON.stringify({ must_not_appear: mustNotAppear }), "```", ""].join("\n"));
+    return runChecks({ career, personaPath, stages }).find((r) => r.id.startsWith("search criteria profile"));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+test("criteriaProfile is the part of the search criteria above the hard filters", () => {
+  const criteria = readFileSync(join(EXAMPLE, "search-criteria.md"), "utf8");
+  const profile = criteriaProfile(criteria);
+  assert.match(profile, /two-shift fulfillment center/);
+  assert.doesNotMatch(profile, /Posted within the last 30 days/);
+  assert.equal(criteriaProfile("Led the hospital's program.\n\n### Hard Filters\n1. Days only"), "Led the hospital's program.\n\n");
+  assert.equal(criteriaProfile("no headings at all"), "no headings at all");
+});
+
+test("a corrected claim left in the profile fails once the stories stage has run", () => {
+  const kept = checkExampleProfile(["140-person, two-shift"]);
+  assert.equal(kept.pass, false);
+  assert.match(kept.detail, /140-person, two-shift/);
+  assert.ok(checkExampleProfile(["led a 300-person site"]).pass);
+});
+
+test("the profile check reads only the profile, and only after the stories stage", () => {
+  // the same words in a hard filter or a deal-breaker are the user's own rules, not a claim
+  assert.ok(checkExampleProfile(["Permanent overnight shift"]).pass);
+  assert.equal(checkExampleProfile(["140-person, two-shift"], ["setup"]), undefined);
+});
+

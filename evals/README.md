@@ -77,6 +77,7 @@ To add one, copy a persona file. The `json` block at the top drives the hard che
 - Filler words ("spearheaded", "proven track record", anything on the person's banned list)
 - Bullets that are all the same length
 - A claim the person said was false, in anything that would be sent
+- A claim their stories corrected, still in the short profile at the top of the search criteria
 - A fact the person said they did not know, filled in anyway
 - The application was not tracked, or its status is not what the person said happened
 - The tracker does not point to the resume file that was actually sent

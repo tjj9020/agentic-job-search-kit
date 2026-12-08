@@ -33,6 +33,8 @@ When they say something in a vivid or plain way, save the exact phrase under "Ca
 
 If they ask you to make something sound bigger than it was, record what is true and say why: it will be asked about, and it can be checked.
 
+The short profile in `search-criteria.md` was written from their resume before they told you any stories, and their job report and LinkedIn drafts are written from it. So when a story shows that a line of that profile overstated something or got it wrong, fix that line too, and tell them in a sentence that you did.
+
 ## Rounding out
 
 Once the resume is covered, see what kinds of story are missing, fitted to their field and level: something that went wrong and what changed after, getting money or people for something, saying no, helping someone grow, a hard trade-off, getting a result without authority. Ask for the ones that would matter for the jobs they want. It is fine if they have none.
