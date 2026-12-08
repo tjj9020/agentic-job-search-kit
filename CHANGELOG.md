@@ -1,5 +1,23 @@
 # job-search-kit
 
+## 0.11.0
+
+### Minor Changes
+
+- [#38](https://github.com/tjj9020/agentic-job-search-kit/pull/38) [`f26fbdd`](https://github.com/tjj9020/agentic-job-search-kit/commit/f26fbdd273bf149a81f484eabf0fbd4982965318) Thanks [@JoseFreeman](https://github.com/JoseFreeman)! - Before a resume, note or LinkedIn change uses a number that may be your employer's private data, such as a customer's value or what the company spends, the kit checks with you first, and interview prep leaves such figures out of the answers it sketches and the brief it saves.
+
+- [#50](https://github.com/tjj9020/agentic-job-search-kit/pull/50) [`09758d2`](https://github.com/tjj9020/agentic-job-search-kit/commit/09758d22daa0fe093fdd9a6a8eb028d73bb971bb) Thanks [@tjj9020](https://github.com/tjj9020)! - The job report now remembers where it looked and when. Employers you name take turns instead of being picked at random, at least one of them is checked in every report even when government jobs are on your list, and a careers page that fails to open three reports in a row is pointed out so you can drop it or swap it.
+
+### Patch Changes
+
+- [#35](https://github.com/tjj9020/agentic-job-search-kit/pull/35) [`8cc7ba7`](https://github.com/tjj9020/agentic-job-search-kit/commit/8cc7ba75ef9fa0de6df90d34a4c8f1de9e7d71fd) Thanks [@JoseFreeman](https://github.com/JoseFreeman)! - Saved files are easier to tell apart: the job-search file you keep between sittings now has the date in its name, and every skill that changes it gives it back. Resumes and interview briefs are named with your name, a short company name and the role.
+
+- [#53](https://github.com/tjj9020/agentic-job-search-kit/pull/53) [`e075860`](https://github.com/tjj9020/agentic-job-search-kit/commit/e0758604a640b52433fe9e013b084f34d619a1fb) Thanks [@tjj9020](https://github.com/tjj9020)! - Resume and interview brief file names now treat accents and punctuation the same way every time: your name keeps its accents and hyphens, apostrophes are dropped, and the company and role are written without accents. The rules for the job-search file you keep between sittings are also laid out in the order they happen.
+
+- [#52](https://github.com/tjj9020/agentic-job-search-kit/pull/52) [`6ff817b`](https://github.com/tjj9020/agentic-job-search-kit/commit/6ff817b1dac176895d812a5daf2fde7ce2c53c73) Thanks [@tjj9020](https://github.com/tjj9020)! - When one of your stories corrects something your resume overstated, the short profile the job report and LinkedIn drafts are written from is corrected too, so the old wording can't come back.
+
+- [#51](https://github.com/tjj9020/agentic-job-search-kit/pull/51) [`ec361e7`](https://github.com/tjj9020/agentic-job-search-kit/commit/ec361e7ba511faae5ee0957fd72279878f3b05c4) Thanks [@tjj9020](https://github.com/tjj9020)! - Your voice profile's status line now has one fixed form: it starts with "draft" until you approve the whole profile, then "approved". Whether your voice is ready no longer depends on how the line happened to be worded. Profiles you already have keep working.
+
 ## 0.10.3
 
 ### Patch Changes
