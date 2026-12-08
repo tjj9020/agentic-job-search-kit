@@ -1,6 +1,6 @@
 # Resume Voice Profile: Jordan Rivera
 
-Status: v1.0, approved by Jordan March 5. *Fictional example.*
+Status: approved (v1.0, by Jordan March 5). *Fictional example.*
 
 ## Sources analyzed
 - Peak season recap email to the regional VP (2024)

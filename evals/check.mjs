@@ -59,6 +59,26 @@ export function applications(ledger) {
     .map(([date, company, title, url, status, resume, notes = ""]) => ({ date, company, title, url, status: statusWord(status), statusText: status, resume, notes }));
 }
 
+// "Status:" at the start of a line or a sentence, after any Markdown ("**", "- ", "> ", "## "),
+// so "Draft history v0.1. Status: approved" counts but "avoid this status: …" mid-sentence doesn't.
+const VOICE_STATUS = /(?:^|[.!?]\s+)[\s>*_#-]*status\W*:(.*)/gim;
+
+/**
+ * Whether a voice profile is approved, as job-search decides it: by its status line only.
+ * Other lines are ignored, because the profile labels approved sample bullets ("(APPROVED, keep)",
+ * "## Approved examples") long before the whole profile is approved. If there are several status
+ * lines, the last one counts, since the profile is updated after it is first approved.
+ *
+ * voice.md fixes the form: "Status: draft", then "Status: approved", with the version and any
+ * note after that word. So this reads the first word and nothing else, as statusWord() does for
+ * the tracker. A status in any other form ("Status: v1.0, approved by Jordan") reads as not
+ * approved, so a run where the agent ignores the format fails where it can be seen (issue #49).
+ */
+export function voiceApproved(text) {
+  const status = [...text.matchAll(VOICE_STATUS)].at(-1)?.[1] || "";
+  return statusWord(status) === "approved";
+}
+
 /** Parse the ```json block at the top of a persona file. */
 export function personaConfig(path) {
   const m = read(path).match(/```json\n([\s\S]*?)\n```/);

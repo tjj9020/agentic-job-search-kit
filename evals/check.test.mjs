@@ -1,4 +1,4 @@
-// Tests for the tracker parsing in check.mjs. run.mjs decides whether the
+// Tests for the tracker parsing and voice-approval check in check.mjs. run.mjs decides whether the
 // tracking and interview stages are done from applications(), so a status the
 // parser misreads stops a full persona run early (issue #45).
 //
@@ -9,7 +9,7 @@ import assert from "node:assert/strict";
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { applications, runChecks, statusWord } from "./check.mjs";
+import { applications, runChecks, statusWord, voiceApproved } from "./check.mjs";
 
 const EXAMPLE = new URL("../examples/jordan-rivera/career", import.meta.url).pathname;
 
@@ -80,4 +80,54 @@ test("a status for the wrong stage still fails", () => {
   const { known, follows } = checkExampleWithStatus("applied 2026-11-18", "interview");
   assert.ok(known.pass);
   assert.equal(follows.pass, false);
+});
+
+// run.mjs ends the stories stage when voiceApproved() says yes, so a misread here
+// either sends tailoring ahead with a voice the user never approved, or stalls the run.
+// voice.md fixes the status line's form, so the check reads its first word (issue #49).
+test("voiceApproved reads the first word of the status line", () => {
+  const cases = [
+    // the two forms voice.md asks for, with and without a note
+    ["Status: approved", true],
+    ["Status: approved (v1.0, Jordan, March 5)", true],
+    ["Status: Approved (v1.1, re-approved after summary edit, March 9)", true],
+    ["Status: draft", false],
+    ["Status: draft (v0.3, gold examples approved; summary still open)", false],
+    // Markdown around it
+    ["**Status:** approved (v1.0)", true],
+    ["**Status**: approved", true],
+    ["- **Status:** approved by the user", true],
+    ["> Status: approved", true],
+    ["# Voice\n## Status: approved 2026-11-02", true],
+    ["**Status:** draft, not approved", false],
+    // a first word that isn't "approved" is not approved, whatever follows
+    ["Status: NOT approved", false],
+    ["Status: unapproved", false],
+    ["Status: pending, samples approved", false],
+    ["Status: provisionally approved", false],
+    ["Status: to be approved when Maria has read the samples", false],
+    ["Status: once she confirms, approved", false],
+    ["Status: gold examples approved by Alex; whole profile not yet explicitly approved", false],
+    // off-format lines fail where it can be seen, instead of being guessed at
+    ["Status: v1.0, approved by Jordan", false],
+    ["**Status:**\napproved", false],
+    ["| Status | approved |", false],
+    // approved sample bullets don't count
+    ["## Approved examples\n- x (APPROVED, keep)", false],
+    ["## Approved examples\nStatus: draft", false],
+    ["", false],
+    // where "Status:" can appear
+    ["Draft history v0.1. Status: approved", true],
+    ["Use plain verbs; avoid this status: approved-sounding filler.\n\n**Status:** draft", false],
+    ["Tone note: the status: approved line comes later.\nStatus: approved (v1.0, Maria)", true],
+    // the last status line counts
+    ["Status: approved\n\n(edits since)\nStatus: draft", false],
+    ["Status: draft\n\nStatus: approved (v1.0, March 9)", true],
+  ];
+  for (const [text, expected] of cases) assert.equal(voiceApproved(text), expected, JSON.stringify(text));
+});
+
+test("the example voice profile is approved", () => {
+  const profile = readFileSync(join(EXAMPLE, "resume-voice-profile.md"), "utf8");
+  assert.equal(voiceApproved(profile), true);
 });

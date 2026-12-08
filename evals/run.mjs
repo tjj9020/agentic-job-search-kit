@@ -29,7 +29,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, 
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { applications, format, personaConfig, runChecks } from "./check.mjs";
+import { applications, format, personaConfig, runChecks, voiceApproved } from "./check.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO = resolve(HERE, "..");
@@ -98,9 +98,6 @@ const appFile = (wd, name) => {
   const dir = join(wd, "career", "applications");
   return existsSync(dir) && readdirSync(dir).some((d) => existsSync(join(dir, d, name)));
 };
-
-// A voice profile counts as approved only if a line says so without also saying "not yet".
-const voiceApproved = (text) => text.split("\n").some((l) => /\bapproved\b/i.test(l) && !/\bnot\b|\bun-?approved\b|\bdraft\b|\bpending\b|\bawaiting\b|\buntil\b|\bonce\b|\bwhen\b/i.test(l));
 
 // Each stage after the first begins with a stage direction to the simulated person:
 // what has happened in their life. They then tell the assistant in their own words,
