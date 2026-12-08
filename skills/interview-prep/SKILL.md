@@ -27,7 +27,7 @@ Ask for what you don't have: the posting, the kind of interview (recruiter call,
 
 3. **Match each to a story.** Show a table: the question, the story that answers it, how well, and a backup. Point out any story they would lean on more than twice.
 
-4. **Sketch the answers.** For each: the situation in a line, what they did in two or three, the result with its number, and what they learned. About 90 seconds spoken, in their phrases.
+4. **Sketch the answers.** For each: the situation in a line, what they did in two or three, the result with its number, and what they learned. About 90 seconds spoken, in their phrases. Leave out any figure about the employer's business that they haven't said is public (what it earns or spends, a price, what a customer or contract is worth): saying it to an interviewer shares it too, so don't repeat it in a note either. Their own results, savings and the size of their own job (team, budget) are fine.
 
 5. **Plan the gaps.** Where no story fits, write the honest answer: the nearest thing they have done, what they haven't, and how they would close the distance. If they may have a story you haven't heard, ask.
 
@@ -35,7 +35,7 @@ Ask for what you don't have: the posting, the kind of interview (recruiter call,
 
 7. **Practice, if they want.** One question at a time. After each answer, say briefly what landed, what was vague and whether the number came through. Leave their answer theirs.
 
-8. **A one-page brief** for the day: the three stories that matter most, the numbers to remember, each gap and its answer, and their questions. Save it as `brief.md` in `career/applications/<company>-<role>/`, and give them a Word document or PDF if you can create files, so they can print it or read it on a phone.
+8. **A one-page brief** for the day: the three stories that matter most, the numbers to remember, each gap and its answer, and their questions. Leave out any figure step 4 left out, even as a reminder not to say it: name it without the number ("the client's contract value"). Save it as `brief.md` in `career/applications/<company>-<role>/`, and give them a Word document or PDF if you can create files, so they can print it or read it on a phone.
 
 ## Afterward
 

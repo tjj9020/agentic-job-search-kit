@@ -85,6 +85,14 @@ export function personaConfig(path) {
   return m ? JSON.parse(m[1]) : {};
 }
 
+/**
+ * The short profile in the search criteria: everything above the hard filters. career-setup writes
+ * it from the resume before any stories are told, and job-scout and linkedin-pass read it.
+ */
+export function criteriaProfile(criteria) {
+  return criteria.split(/^#+ .*filter/im)[0];
+}
+
 function bannedFromVoiceProfile(voice) {
   const words = [];
   for (const line of voice.split("\n")) {
@@ -188,6 +196,15 @@ export function runChecks({ career, personaPath, transcriptPath, expectStatus, s
     const all = apps.flatMap((a) => readdirSync(join(appsDir, a)).map((f) => read(join(appsDir, a, f)))).join("\n").toLowerCase();
     const found = persona.must_not_appear.filter((s) => all.includes(s.toLowerCase()));
     add("no inflated or invented claims in anything to be sent", found.length === 0, found.join(" | "));
+  }
+
+  // The profile was written from the resume during setup. Once the stories have corrected a
+  // claim, the profile must not keep the old wording, or the job report and LinkedIn drafts
+  // bring it back (issue #42). Only the profile is read: a deal-breaker may quote the same words.
+  if (persona.must_not_appear && ran("stories")) {
+    const profile = criteriaProfile(criteria).toLowerCase();
+    const found = persona.must_not_appear.filter((s) => profile.includes(s.toLowerCase()));
+    add("search criteria profile dropped the claims the stories corrected", found.length === 0, found.join(" | "));
   }
 
   // 5. Unknowns stayed unknown.
