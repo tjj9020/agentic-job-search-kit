@@ -58,7 +58,7 @@ One search for the job title with the user's city or region, to catch local empl
 
 ## The user's own list
 
-- **Employers they name.** Check the careers pages of employers listed in the search criteria. When they don't all fit in the ten searches, rotate them across runs.
+- **Employers they name.** Check the careers pages of employers listed in the search criteria. They asked for these by name, so at least one is checked on every run. When they don't all fit, they take turns: see "Remembering what was checked".
 - **Sources they add or remove.** "Also check X" and "stop checking Y" are saved under "Where to look" in the search criteria and obeyed from then on.
 
 ## A connected job board
@@ -70,12 +70,26 @@ If the app has a direct connection to a job board, use it before web search for 
 | Searches | On |
 | --- | --- |
 | 1 to 3 | The job title and location on the general boards |
-| 4 to 6 | The job title on employers' hiring pages |
+| 4 to 5 | The job title on employers' hiring pages |
+| 6 | The user's named employers. With none named, a third search of employers' hiring pages |
 | 7 to 8 | The two "by kind of work" sources |
 | 9 | Local |
 | 10 | Government if allowed, otherwise the user's named employers or a second job title |
 
-Named employers beyond what fits in the ten are checked in rotation, a few each run.
+Named employers beyond what fits in the ten take turns, a few each run.
+
+## Remembering what was checked
+
+A new chat or a scheduled run can't remember the last one. So the ledger keeps one line for each source under "Sources checked":
+
+```
+source | last checked | result
+```
+
+The result is "had jobs", "had none" or "couldn't open". After a run, replace the line for every source you tried, so the section holds one line per source and not one per run. A source with no line has never been checked. That includes every source in a ledger written before this section existed: add the section and carry on.
+
+- **Named employers take turns.** When more are named than fit in this run, check the ones never checked first, then the ones checked longest ago.
+- **A source that keeps failing.** When a source couldn't be opened, count the runs in a row in its result: "couldn't open (2 in a row)". On the third run in a row, say so in the report and offer to drop it or swap it for another. Say it that once, not on every run after.
 
 ## What is not searched
 

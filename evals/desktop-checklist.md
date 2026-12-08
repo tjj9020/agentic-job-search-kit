@@ -31,6 +31,10 @@ Use a made-up person. The personas in [`personas/`](personas) have a resume and 
 - [ ] It says where it will look, and the report ends with "Where I looked".
 - [ ] Asked to send it every morning, it either sets that up or says this app cannot and tells you what to say instead.
 - [ ] After you say "i applied to that one", the next report leaves that job out.
+- [ ] Name five employers and run three reports, each in a new chat. Every report checks at least one of them, the ones not yet checked go first, and after three reports all five have been checked.
+- [ ] With government jobs allowed, a named employer is still checked in every report.
+- [ ] A source it couldn't open three reports in a row is pointed out once, with an offer to drop it or swap it. The fourth report doesn't repeat it.
+- [ ] A tracker from before this change, with no "Sources checked" part, still works: the report runs and the part is added.
 
 ## Resume and interview
 

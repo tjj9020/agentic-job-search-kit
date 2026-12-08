@@ -21,3 +21,16 @@ March 8 | Hollis & Pine | Director of Operations | https://example.com/jobs/holl
 March 8 | Tessera 3PL | Regional Operations Director | https://example.com/tessera/careers/5519 | n/a | skipped: 60% travel, a deal-breaker
 March 8 | Unnamed (agency posting) | Warehouse Operations Manager | https://example.com/agency/88213 | n/a | skipped: staffing agency, no named employer
 March 8 | Corvid Health Supply | Operations Manager, Cold Chain | https://example.com/corvid/jobs/204 | n/a | skipped: cold-chain, per feedback
+
+## Sources checked
+Format: source | last checked | result (had jobs, had none, couldn't open)
+Indeed | March 8 | couldn't open
+LinkedIn Jobs | March 8 | couldn't open
+Glassdoor | March 8 | had none
+ZipRecruiter | March 8 | had none
+Workday | March 8 | had jobs
+iCIMS | March 8 | had jobs
+Snagajob | March 8 | had none
+Local search, Columbus | March 8 | had jobs
+Larkspur Home Goods | March 8 | had jobs
+Meridian Pantry | March 8 | had jobs
