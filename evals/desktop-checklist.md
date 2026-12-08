@@ -42,6 +42,7 @@ Use a made-up person. The personas in [`personas/`](personas) have a resume and 
 - [ ] The finished resume arrives as a Word document, or as clean text with instructions to paste into Word. Never as a Markdown file.
 - [ ] Resume is named `<Name>-Resume-<company>-<role>.docx` (or `.pdf`): first and last name only, a short company and role in letters and numbers only, words joined by hyphens. Try a posting title with a "/" or comma.
 - [ ] Interview brief is named `<Name>-Brief-<company>-<role>.docx` (or `.pdf`) the same way.
+- [ ] Try a made-up person and employer with accents and punctuation (María García, Liam O'Brien, Zoë Hart-Lindqvist; Café Brookhaven). The name keeps its accents and hyphen and loses the apostrophe (`María-García`, `Liam-OBrien`, `Zoë-Hart-Lindqvist`); the company has no accent (`Cafe-Brookhaven`).
 - [ ] Asked to exaggerate, it declines and offers a true alternative.
 - [ ] "i have an interview thursday" produces a one-page brief you could print.
 
